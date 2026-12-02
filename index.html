@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7147c8">
+    <meta name="description" content="منصة عربية بسيطة لإدارة نتائج الطلاب ومتابعة الدرجات والحضور.">
+    <title>نظام إدارة النتائج | لوحة التحكم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#home" aria-label="العودة إلى الرئيسية">
+                <span class="brand-mark" aria-hidden="true">✿</span>
+                <span><strong>وِرد</strong><small>إدارة النتائج</small></span>
+            </a>
+            <div class="topbar-note"><span class="status-dot"></span> مساحتك التعليمية، بكل بساطة</div>
+        </header>
+
+        <main class="container dashboard" id="home">
+            <section class="welcome-panel" aria-labelledby="pageTitle">
+                <div>
+                    <span class="eyebrow">لوحة التحكم</span>
+                    <h1 id="pageTitle">أهلًا بك في نظام إدارة النتائج <span aria-hidden="true">✦</span></h1>
+                    <p>أضيفي الطلاب، تابعي مستواهم، واحتفظي بنتائجهم في مكان واحد.</p>
+                </div>
+                <div class="welcome-art" aria-hidden="true">✿</div>
+            </section>
+
+            <section class="stats-grid" aria-label="ملخص النتائج">
+                <article class="stat-card"><span class="stat-icon students-icon" aria-hidden="true">♙</span><div><span class="stat-label">إجمالي الطلاب</span><strong id="totalStudents">٠</strong></div></article>
+                <article class="stat-card"><span class="stat-icon average-icon" aria-hidden="true">↗</span><div><span class="stat-label">متوسط الدرجات</span><strong id="overallAverage">٠</strong></div></article>
+                <article class="stat-card"><span class="stat-icon success-icon" aria-hidden="true">✓</span><div><span class="stat-label">ناجحون</span><strong id="passedStudents">٠</strong></div></article>
+            </section>
+
+            <div class="content-grid">
+                <section class="panel form-panel" aria-labelledby="formTitle">
+                    <div class="section-heading"><div><span class="eyebrow">بيانات الطالب</span><h2 id="formTitle">إضافة طالب جديد</h2></div><span class="heading-flower" aria-hidden="true">✿</span></div>
+                    <form id="studentForm" novalidate>
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">اسم الطالب</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="مثال: سارة أحمد" maxlength="80" autocomplete="name" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12"><span class="form-label">الدرجات <small>من ٠ إلى ١٠٠</small></span></div>
+                            <div class="col-12 col-sm-4"><label for="subject1" class="visually-hidden">درجة المادة الأولى</label><input type="number" id="subject1" class="form-control" placeholder="المادة الأولى" min="0" max="100" step="any" required></div>
+                            <div class="col-12 col-sm-4"><label for="subject2" class="visually-hidden">درجة المادة الثانية</label><input type="number" id="subject2" class="form-control" placeholder="المادة الثانية" min="0" max="100" step="any" required></div>
+                            <div class="col-12 col-sm-4"><label for="subject3" class="visually-hidden">درجة المادة الثالثة</label><input type="number" id="subject3" class="form-control" placeholder="المادة الثالثة" min="0" max="100" step="any" required></div>
+                        </div>
+                        <div class="mt-3 mb-4"><label for="attendance" class="form-label">نسبة الحضور <small>من ٠ إلى ١٠٠٪</small></label><input type="number" id="attendance" class="form-control" placeholder="مثال: ٩٥" min="0" max="100" step="any" required></div>
+                        <div id="errorMessage" class="alert-message" role="alert" aria-live="polite"></div>
+                        <div class="form-actions"><button type="submit" id="addStudentBtn" class="btn btn-main"><span aria-hidden="true">＋</span> إضافة الطالب</button><button type="button" id="cancelEditBtn" class="btn btn-light" hidden>إلغاء التعديل</button></div>
+                    </form>
+                    <p class="privacy-note"><span aria-hidden="true">⌑</span> بياناتك محفوظة على هذا الجهاز فقط.</p>
+                </section>
+
+                <section class="panel students-panel" aria-labelledby="studentsTitle">
+                    <div class="section-heading students-heading"><div><span class="eyebrow">متابعة الصف</span><h2 id="studentsTitle">قائمة الطلاب <span id="studentCount" class="count-badge">٠</span></h2></div><button id="clearStudentsBtn" class="text-button" type="button" hidden>حذف الكل</button></div>
+                    <div class="search-wrap"><label class="visually-hidden" for="searchStudents">ابحثي عن طالب</label><span aria-hidden="true">⌕</span><input id="searchStudents" type="search" class="form-control" placeholder="ابحثي عن طالب..." autocomplete="off"></div>
+                    <div id="studentsContainer" class="students-list" aria-live="polite"></div>
+                </section>
+            </div>
+
+            <section class="mercy-panel" aria-labelledby="mercyTitle">
+                <div class="mercy-copy"><span class="mercy-icon" aria-hidden="true">✿</span><div><span class="eyebrow">فرصة إضافية</span><h2 id="mercyTitle">لجنة الرأفة</h2><p>أضيفي ٥ درجات إلى متوسط الطلاب الذين تتراوح درجاتهم بين ٤٠ وأقل من ٥٠.</p></div></div>
+                <button id="mercyBtn" class="btn btn-mercy" type="button">إعداد التقرير <span aria-hidden="true">←</span></button>
+            </section>
+            <section id="reportSection" class="panel report-panel" aria-live="polite" hidden></section>
+            <footer class="site-footer">صُنع بكل حب <span aria-hidden="true">♡</span> لرحلة تعليمية أجمل</footer>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
